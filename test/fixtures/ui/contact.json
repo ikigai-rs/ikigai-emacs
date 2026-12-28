@@ -1,0 +1,39 @@
+{
+  "kind": "group",
+  "properties": {"label": "Contact"},
+  "children": [
+    {
+      "kind": "form",
+      "properties": {
+        "label": "Contact",
+        "description": "Send us a message. Generated from a model, not written by hand: a resource's contract, or an OpenAPI document (one projection of it); a SHACL shape or a JSON Schema would serve the same way.",
+        "action": "/resolution/iri/urn%3Aiki%3Auidemo%3Acontact",
+        "method": "post",
+        "resource": "urn:iki:uidemo:contact",
+        "verb": "sink"
+      },
+      "children": [
+        {"kind": "field", "properties": {"label": "name", "name": "name", "type": "text", "required": true, "description": "Who is writing."}},
+        {"kind": "field", "properties": {"label": "email", "name": "email", "type": "text", "required": true, "description": "Where to answer you."}},
+        {
+          "kind": "choice",
+          "properties": {"label": "topic", "name": "topic", "required": true, "description": "What it is about."},
+          "children": [
+            {"kind": "option", "properties": {"label": "question", "value": "question"}},
+            {"kind": "option", "properties": {"label": "feedback", "value": "feedback"}},
+            {"kind": "option", "properties": {"label": "support", "value": "support"}}
+          ]
+        },
+        {"kind": "field", "properties": {"label": "message", "name": "message", "type": "textarea", "required": true, "description": "What you want to say."}},
+        {"kind": "button", "properties": {"label": "Submit"}}
+      ]
+    },
+    {
+      "kind": "reference",
+      "properties": {
+        "resource": "urn:iki:uidemo:inbox",
+        "fallback": "Recent messages are withheld: reading them needs the submission read grant."
+      }
+    }
+  ]
+}

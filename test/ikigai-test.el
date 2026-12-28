@@ -140,5 +140,12 @@ provenance is exactly what the unbinding guard reads."
                      (format "ikigai: 3 aliases loaded from %s"
                              (abbreviate-file-name ikigai-aliases-file)))))))
 
+
+;; The ikigai-ui experiment's tests (ledger #5386) load from here, so the one ERT entry
+;; point that CI and `just ert' run covers them too.
+(load (expand-file-name "ikigai-ui-test" (file-name-directory
+                                         (or load-file-name buffer-file-name)))
+      nil t)
+
 (provide 'ikigai-test)
 ;;; ikigai-test.el ends here
