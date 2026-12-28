@@ -23,10 +23,10 @@
 (require 'wid-edit)
 
 (defvar-local ikigai-ui--submit-function nil
-  "Function the host gave for this buffer's form: called with an alist (NAME . VALUE).")
+  "The host's function for this buffer's form, called with (NAME . VALUE)s.")
 
 (defvar-local ikigai-ui--follow-function nil
-  "Function the host gave for this buffer's links: called with the link's href.")
+  "The host's function for this buffer's links, called with an href.")
 
 (defvar ikigai-ui--form nil
   "While a form is drawn, a box (FIELDS) its fields push themselves onto.
@@ -43,7 +43,8 @@ Each field is (NAME REQUIRED WIDGET LABEL).")
     ("choice" . ikigai-ui--draw-choice)
     ("option" . ikigai-ui--draw-option)
     ("button" . ikigai-ui--draw-button))
-  "The kinds this face draws, each with its drawer.  Any other kind is shown as text.")
+  "The kinds this face draws, each with its drawer.
+Any other kind is shown as its name and its text.")
 
 ;;;; Reading a screen
 
@@ -94,7 +95,8 @@ Each field is (NAME REQUIRED WIDGET LABEL).")
     (insert "\n")))
 
 (defun ikigai-ui--draw-unknown (node)
-  "Show NODE, of a kind with no drawer, as its kind's name and its text; draw its children."
+  "Show NODE, of a kind with no drawer, as its kind's name and its text.
+Its children are drawn too."
   (let ((text (ikigai-ui--text-of node)))
     (ikigai-ui--paragraph
      (concat (or (alist-get 'kind node) "unnamed kind")
@@ -166,7 +168,7 @@ Each field is (NAME REQUIRED WIDGET LABEL).")
     (insert "\n")))
 
 (defun ikigai-ui--draw-form (node)
-  "Draw a form: a line naming it, its description, then its fields and buttons."
+  "Draw a form: a line naming it, its description, its fields and buttons."
   (let ((ikigai-ui--form (list nil)))
     (insert "Form: " (or (ikigai-ui--prop node 'label) "untitled") "\n")
     (if-let ((description (ikigai-ui--prop node 'description)))
@@ -184,7 +186,8 @@ Each field is (NAME REQUIRED WIDGET LABEL).")
           (car ikigai-ui--form))))
 
 (defun ikigai-ui--label-line (node &optional separator)
-  "Insert NODE's label, `(required)' when it is, and SEPARATOR (default `: ')."
+  "Insert NODE's label, `(required)' when it is, and SEPARATOR.
+SEPARATOR defaults to `: '."
   (insert (or (ikigai-ui--prop node 'label) (ikigai-ui--prop node 'name) "field")
           (if (eq (alist-get 'required (alist-get 'properties node)) t) " (required)" "")
           (or separator ": ")))
@@ -206,7 +209,7 @@ Each field is (NAME REQUIRED WIDGET LABEL).")
   (ikigai-ui--description node))
 
 (defun ikigai-ui--draw-choice (node)
-  "Draw a choice: its label, one radio button per option, and its description."
+  "Draw a choice: its label, a radio button per option, its description."
   (let* ((options (cl-remove-if-not (lambda (c) (equal (alist-get 'kind c) "option"))
                                     (ikigai-ui--children node)))
          (value-of (lambda (o) (or (ikigai-ui--prop o 'value) (ikigai-ui--prop o 'label))))
@@ -230,7 +233,7 @@ Each field is (NAME REQUIRED WIDGET LABEL).")
   (insert (or (ikigai-ui--prop node 'label) (ikigai-ui--prop node 'value) "") "\n"))
 
 (defun ikigai-ui--draw-button (node)
-  "Draw a button.  In a form it submits that form, through the host's function."
+  "Draw a button.  In a form it submits the form, through the host."
   (let ((form ikigai-ui--form)
         (label (or (ikigai-ui--prop node 'label) "Button")))
     (widget-create 'push-button
@@ -244,7 +247,8 @@ Each field is (NAME REQUIRED WIDGET LABEL).")
 ;;;; Submitting
 
 (defun ikigai-ui--submit (form)
-  "Send FORM's values to the host's submit function; return them, or nil if not sent.
+  "Send FORM's values to the host's submit function, and return them.
+Return nil when nothing was sent.
 A required field left empty stops the send and is named in the echo area."
   (let* ((fields (reverse (car form)))
          (values (mapcar (lambda (f)
@@ -276,15 +280,17 @@ A required field left empty stops the send and is named in the echo area."
   "Keys in an ikigai-ui buffer: the widget keys (TAB, S-TAB, RET).")
 
 (define-derived-mode ikigai-ui-mode nil "ikigai-ui"
-  "A drawn ikigai-ui screen.  TAB and S-TAB move between fields and buttons; RET presses."
+  "A drawn ikigai-ui screen.
+TAB and S-TAB move between fields and buttons; RET presses one."
   (setq-local truncate-lines nil))
 
 ;;;###autoload
 (defun ikigai-ui-draw (screen &rest options)
   "Draw SCREEN, a parsed ikigai-ui screen, in a buffer and return the buffer.
-OPTIONS is a plist: :buffer (a name, default \"*ikigai-ui*\"), :submit (a function
-the host gives, called with the form's (NAME . VALUE) alist; the screen never says
-where a form goes) and :follow (a function called with a link's href)."
+OPTIONS is a plist: :buffer (a name, default \"*ikigai-ui*\"),
+:submit (a function the host gives, called with the form's (NAME . VALUE)
+alist; the screen never says where a form goes) and :follow (a function
+called with a link's href)."
   (let ((buffer (get-buffer-create (or (plist-get options :buffer) "*ikigai-ui*"))))
     (with-current-buffer buffer
       (let ((inhibit-read-only t))
