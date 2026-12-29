@@ -241,8 +241,7 @@ Runs test/ikigai-ui-tty.el under `script'; skipped where `script' is not install
         (ikigai-ui-draw (ikigai-ui-read-file file) :buffer " *ikigai-ui-test-export*")))))
 
 (ert-deftest ikigai-ui-descriptor-losses-observed ()
-  "Check every declared loss, including the two upstream descriptor errors.
-The input claim is false after the textarea fix; group.header describes table rows."
+  "Check every loss the descriptor declares."
   (let* ((losses (alist-get 'loses (ikigai-ui-test--descriptor)))
          (keys (cl-loop for (kind . properties) in losses append
                         (mapcar (lambda (p) (cons kind (car p))) properties)))
@@ -269,7 +268,7 @@ The input claim is false after the textarea fix; group.header describes table ro
       (goto-char (point-min))
       (search-forward "Field: ")
       (let ((field (widget-at (point))))
-        ;; This contradicts the copied descriptor's one-line claim.
+        ;; A textarea takes several lines, as the descriptor says.
         (should (eq (widget-type field) 'text))
         (should-not (equal (widget-get field :help-echo) "FIELD_DESCRIPTION_SENTINEL")))
       (goto-char (point-min))
