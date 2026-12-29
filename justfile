@@ -14,7 +14,7 @@
 # dependency in CI to save two commands. So the commands live in BOTH places, and a
 # change to one is a change to the other. The devtools gates do not compare them.
 
-# Byte-compile ikigai.el, then run the ERT suite (mirrors ci.yml).
+# Byte-compile both files, then run the ERT suite (mirrors ci.yml).
 gates: byte-compile ert
 
 # Byte-compile the package: catches undefined functions, bad forms, and a variable that shadows a macro.
@@ -22,7 +22,7 @@ byte-compile:
     emacs -Q --batch \
       --eval "(require 'org)" \
       --eval "(require 'org-element)" \
-      -f batch-byte-compile ikigai.el
+      -f batch-byte-compile ikigai.el ikigai-ui.el
 
 # Run the ERT suite in batch (no kernel: the tests stub `ikigai-eval`).
 ert:

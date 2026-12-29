@@ -25,7 +25,7 @@ jobs:
           emacs -Q --batch \
             --eval "(require 'org)" \
             --eval "(require 'org-element)" \
-            -f batch-byte-compile ikigai.el
+            -f batch-byte-compile ikigai.el ikigai-ui.el
       - name: ert
         run: |
           emacs -Q --batch -L . \

@@ -115,3 +115,17 @@ prompts, the report and REPL buffers, the invitation email), the rules that text
 tested, the known limitations, and how to report a barrier.
 
 License: MIT OR Apache-2.0
+
+## Experimental ikigai-ui text face
+
+`ikigai-ui.el` draws ikigai-ui model JSON in an Emacs buffer; `M-x ikigai-ui-open-file`
+opens a saved screen. A host may supply form submission and link callbacks through
+`ikigai-ui-draw`; a screen cannot choose a form's submission target. TAB and S-TAB move
+between widgets. Textarea fields accept multiple lines. This is an experiment, not a
+released ikigai-ui target.
+
+The face loses heading levels and table header associations. Field and choice descriptions
+are text after the controls, not associated with them; errors are not shown. Field value
+types are not validated and field resources are ignored. Button name and value are not sent.
+Choice marks use punctuation, and unknown kinds fall back to their name and text. See
+[ACCESSIBILITY.md](ACCESSIBILITY.md) and [the experiment notes](docs/ikigai-ui-text-face.md).

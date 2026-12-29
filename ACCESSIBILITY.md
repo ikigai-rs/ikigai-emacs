@@ -15,7 +15,7 @@ report a barrier. It is not a conformance claim. Adapted from the
 
 ## What it emits that people read
 
-All of it is in `ikigai.el`:
+The main client output is in `ikigai.el`:
 
 - **The echo area.** `ikigai-eval-dwim` and `ikigai-eval-elisp-dwim` show the result (followed by
   `(copied)` without a prefix argument), and put the whole result on the kill ring; `ikigai-org-schedule-zoom` says `Zoom
@@ -37,6 +37,10 @@ All of it is in `ikigai.el`:
   prompt.
 - **The invitation email** (`ikigai--invite-body`, `ikigai--ics-invite`): a plain-text body (the
   topic, `When: <start> (UTC)`, the join link, the passcode) and an RFC 5545 calendar attachment.
+
+- **Experimental ikigai-ui text face** (`ikigai-ui.el`): `ikigai-ui-open-file` draws a
+  saved model screen in an Emacs buffer. A host supplies optional link and form callbacks.
+  Fields use Emacs widgets, including a multiline text widget for `input: textarea`.
 
 Not this repository's: the text inside a result, an error's stderr and the REPL's output (the
 `ikigai` CLI's), the generated aliases file and the reasons a name was skipped (the CLI writes
@@ -100,6 +104,13 @@ people or assistive technology:
 - The REPL buffer renders any ANSI color it receives and does not consult `NO_COLOR`; the CLI's
   `--plain` is requested but was not verified here. Emacs's own `ansi-color-for-comint-mode` can
   filter ANSI color.
+
+- The experimental text face does not convey heading levels or associate table cells with
+  headers. Field and choice descriptions follow controls as text without an association;
+  errors are omitted. Field input types are not validated, field resources are ignored, and
+  button name and value are not submitted. Choice state uses punctuation. Unknown kinds are
+  shown by name and text. The upstream descriptor's `field.input` one-line claim is now
+  false; its `group.header` loss describes table header associations.
 
 ## Contributing
 
