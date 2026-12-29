@@ -202,7 +202,7 @@ SEPARATOR defaults to `: '."
   "Draw a field: its label, an editable field, and its description."
   (ikigai-ui--label-line node)
   (ikigai-ui--remember-field
-   node (widget-create (if (equal (ikigai-ui--prop node 'type) "textarea") 'text 'editable-field)
+   node (widget-create (if (equal (ikigai-ui--prop node 'input) "textarea") 'text 'editable-field)
                        :size 40 :format "%v"
                        (or (ikigai-ui--prop node 'value) "")))
   (insert "\n")

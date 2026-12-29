@@ -1,3 +1,5 @@
+> Historical experiment notes from PR 10. The upstream descriptor and exported screens now exist; see `test/fixtures/ui/README.md` and the repository README for current behavior. The former contact fixture and the one-line field claim below are historical.
+
 # Finding: ikigai-ui screens as Emacs text (ledger #5386)
 
 An experiment, not a feature. `ikigai-ui.el` draws two ikigai-ui demo screens from saved

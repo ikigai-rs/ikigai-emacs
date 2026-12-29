@@ -31,7 +31,7 @@
                           (ikigai-ui-read-file (expand-file-name "dashboard.json" ikigai-ui-tty--fixtures))
                           :buffer "*ikigai-ui-dashboard*"))
               (contact (ikigai-ui-draw
-                        (ikigai-ui-read-file (expand-file-name "contact.json" ikigai-ui-tty--fixtures))
+                        (ikigai-ui-read-file (expand-file-name "screens/contact.json" ikigai-ui-tty--fixtures))
                         :buffer "*ikigai-ui-contact*"
                         :submit (lambda (values) (setq sent values)))))
           (switch-to-buffer contact)
