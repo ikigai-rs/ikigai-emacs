@@ -38,7 +38,7 @@ The main client output is in `ikigai.el`:
 - **The invitation email** (`ikigai--invite-body`, `ikigai--ics-invite`): a plain-text body (the
   topic, `When: <start> (UTC)`, the join link, the passcode) and an RFC 5545 calendar attachment.
 
-- **Experimental ikigai-ui text face** (`ikigai-ui.el`): `ikigai-ui-open-file` draws a
+- **The ikigai-ui text face** (`ikigai-ui.el`): `ikigai-ui-open-file` draws a
   saved model screen in an Emacs buffer. A host supplies optional link and form callbacks.
   Fields use Emacs widgets, including a multiline text widget for `input: textarea`.
 
@@ -105,7 +105,7 @@ people or assistive technology:
   `--plain` is requested but was not verified here. Emacs's own `ansi-color-for-comint-mode` can
   filter ANSI color.
 
-- The experimental text face does not convey heading levels or associate table cells with
+- The ikigai-ui text face does not convey heading levels or associate table cells with
   headers. Field and choice descriptions follow controls as text without an association;
   errors are omitted. Field input types are not validated, field resources are ignored, and
   button name and value are not submitted. Choice state uses punctuation. Unknown kinds are
